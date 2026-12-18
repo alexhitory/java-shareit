@@ -6,6 +6,7 @@ import lombok.AllArgsConstructor;
 import jakarta.validation.constraints.*;
 import ru.practicum.shareit.validation.Create;
 import ru.practicum.shareit.validation.Update;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -20,4 +21,14 @@ public class ItemDto {
     private String description;
     @NotNull(groups = Create.class)
     private Boolean available;
+    private ItemBookingDto lastBooking;
+    private ItemBookingDto nextBooking;
+    private List<CommentDto> comments = List.of();
+
+    public ItemDto(Long id, String name, String description, Boolean available) {
+        this.id = id;
+        this.name = name;
+        this.description = description;
+        this.available = available;
+    }
 }
