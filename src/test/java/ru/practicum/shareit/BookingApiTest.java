@@ -75,7 +75,12 @@ class BookingApiTest {
                 .andExpect(status().isNotFound());
         mvc.perform(patch("/bookings/{id}", id).param("approved", "true")
                         .header("X-Sharer-User-Id", booker.getId()))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isForbidden());
+        mvc.perform(patch("/bookings/{id}", id).param("approved", "false")
+                        .header("X-Sharer-User-Id", outsider.getId()))
+                .andExpect(status().isForbidden());
+        mvc.perform(get("/bookings/{id}", id).header("X-Sharer-User-Id", booker.getId()))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("WAITING"));
         mvc.perform(patch("/bookings/{id}", id).param("approved", "true")
                         .header("X-Sharer-User-Id", owner.getId()))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("APPROVED"));

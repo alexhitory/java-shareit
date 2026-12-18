@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import ru.practicum.shareit.booking.dto.BookingDto;
 import ru.practicum.shareit.booking.dto.BookingResponseDto;
 import ru.practicum.shareit.exception.BadRequestException;
+import ru.practicum.shareit.exception.ForbiddenException;
 import ru.practicum.shareit.exception.NotFoundException;
 import ru.practicum.shareit.item.ItemRepository;
 import ru.practicum.shareit.item.model.Item;
@@ -54,7 +55,7 @@ public class BookingServiceImpl implements BookingService {
         Booking booking = repository.findForUpdate(bookingId)
                 .orElseThrow(() -> new NotFoundException("Booking not found"));
         if (booking.getItem().getOwner().getId() != userId) {
-            throw new NotFoundException("Only the owner can approve a booking");
+            throw new ForbiddenException("Only the owner can approve a booking");
         }
         if (booking.getStatus() != BookingStatus.WAITING) {
             throw new BadRequestException("Only a waiting booking can be approved or rejected");
