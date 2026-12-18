@@ -51,7 +51,6 @@ public class BookingServiceImpl implements BookingService {
     @Override
     @Transactional
     public BookingResponseDto approve(long userId, long bookingId, boolean approved) {
-        requireUser(userId);
         Booking booking = repository.findForUpdate(bookingId)
                 .orElseThrow(() -> new NotFoundException("Booking not found"));
         if (booking.getItem().getOwner().getId() != userId) {
